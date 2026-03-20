@@ -1,0 +1,19 @@
+<ButtonConf ButtonName="test_counter_loop" Description="test how many items can the looper cycle through" QuickCommand="">
+  <!-- Content goes here... -->
+  <Variable VarName="varItemsNumber"></Variable>
+  <Variable VarName="varLastNbr"></Variable>
+  <TextBox VarName="varItemsNumber" Question="how many items want to loop?" Width="80">
+    <ValidationRules>
+      <NumericOnly ErrorMessage="must be a number"></NumericOnly>
+    </ValidationRules>
+    <DefaultValue></DefaultValue>
+  </TextBox>
+  <ForEach>
+    <ForStatement StartNumber="1" EndNumber="[varItemsNumber]" Step="1" />
+    <Action>
+      <Variable VarName="varLastNbr">[@]</Variable>
+      <ShowMessage ClearScreen="True" ShowInTerminal="True">item: [varLastNbr]</ShowMessage>
+    </Action>
+  </ForEach>
+  <ShowMessage>number entered: [varItemsNumber]\nnumbers worked:[varLastNbr] </ShowMessage>
+</ButtonConf>
